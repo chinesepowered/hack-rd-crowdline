@@ -1,4 +1,4 @@
-import { APP_NAME } from '../shared/version';
+const APP_NAME = 'Crowd Line';
 
 const root = document.getElementById('root');
 if (root) {

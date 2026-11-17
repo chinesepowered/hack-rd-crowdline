@@ -1,6 +1,6 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import { APP_NAME } from '../shared/version';
+const APP_NAME = 'Crowd Line';
 
 const App = () => <h1>{APP_NAME}</h1>;
 
