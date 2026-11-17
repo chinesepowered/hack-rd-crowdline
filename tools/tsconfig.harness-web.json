@@ -1,0 +1,12 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "outDir": "../dist/types/harness-web",
+    "tsBuildInfoFile": "../dist/types/harness-web/tsconfig.tsbuildinfo",
+    "customConditions": ["browser"],
+    "rootDir": "../harness/web"
+  },
+  "include": ["../harness/web/**/*"],
+  "exclude": [],
+  "references": [{ "path": "./tsconfig.shared.json" }]
+}

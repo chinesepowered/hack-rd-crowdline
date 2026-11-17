@@ -1,0 +1,104 @@
+{
+  "$schema": "https://developers.reddit.com/schema/config-file.v1.json",
+  "name": "crowd-line",
+  "post": {
+    "dir": "dist/client",
+    "entrypoints": {
+      "default": {
+        "entry": "inline.html",
+        "height": "tall",
+        "styles": {
+          "backgroundColor": "#F4F0E6FF",
+          "backgroundColorDark": "#15130FFF"
+        }
+      },
+      "game": {
+        "entry": "game.html"
+      },
+      "_direct_launch": {
+        "entry": "game.html"
+      }
+    }
+  },
+  "server": {
+    "dir": "dist/server",
+    "entry": "index.cjs"
+  },
+  "permissions": {
+    "redis": true,
+    "journeys": true,
+    "reddit": {
+      "enable": true,
+      "scope": "user",
+      "asUser": ["SUBMIT_COMMENT", "SUBSCRIBE_TO_SUBREDDIT"]
+    }
+  },
+  "scheduler": {
+    "tasks": {
+      "daily-line": {
+        "endpoint": "/internal/scheduler/daily-line",
+        "cron": "0 0 * * *"
+      }
+    }
+  },
+  "menu": {
+    "items": [
+      {
+        "label": "Crowd Line: post today's line now",
+        "description": "Opens today's line if the 00:00 UTC post is not up yet",
+        "location": "subreddit",
+        "forUserType": "moderator",
+        "endpoint": "/internal/menu/post-now"
+      },
+      {
+        "label": "Crowd Line: reorder upcoming prompts",
+        "description": "Move a queued prompt up or down",
+        "location": "subreddit",
+        "forUserType": "moderator",
+        "endpoint": "/internal/menu/queue"
+      },
+      {
+        "label": "Crowd Line: review community prompts",
+        "description": "Approve or reject prompts proposed by players",
+        "location": "subreddit",
+        "forUserType": "moderator",
+        "endpoint": "/internal/menu/review"
+      },
+      {
+        "label": "Crowd Line: propose a prompt",
+        "description": "Suggest a question and five things to rank",
+        "location": "subreddit",
+        "forUserType": "user",
+        "endpoint": "/internal/menu/propose"
+      }
+    ]
+  },
+  "forms": {
+    "queueForm": "/internal/form/queue",
+    "reviewForm": "/internal/form/review",
+    "proposeForm": "/internal/form/propose"
+  },
+  "triggers": {
+    "onAppInstall": "/internal/triggers/on-app-install",
+    "onAppUpgrade": "/internal/triggers/on-app-upgrade",
+    "onPostDelete": "/internal/triggers/on-post-delete",
+    "onCommentDelete": "/internal/triggers/on-comment-delete"
+  },
+  "settings": {
+    "subreddit": {
+      "streakFlair": {
+        "type": "boolean",
+        "label": "Show streaks as user flair",
+        "helpText": "Sets flair such as \"📏 9-day streak\" for players. Never replaces flair the player chose themselves.",
+        "defaultValue": true
+      }
+    }
+  },
+  "marketingAssets": {
+    "icon": "assets/icon.png"
+  },
+  "scripts": {
+    "dev": "vite build --watch",
+    "build": "vite build"
+  }
+}

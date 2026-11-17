@@ -1,0 +1,14 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "outDir": "../dist/types/harness-node",
+    "tsBuildInfoFile": "../dist/types/harness-node/tsconfig.tsbuildinfo",
+    "types": ["node"],
+    "customConditions": [],
+    "exactOptionalPropertyTypes": false,
+    "rootDir": "../harness/node"
+  },
+  "include": ["../harness/node/**/*"],
+  "exclude": [],
+  "references": [{ "path": "./tsconfig.shared.json" }]
+}
