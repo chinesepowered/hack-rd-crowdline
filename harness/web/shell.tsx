@@ -347,6 +347,7 @@ function Shell() {
   const [login, setLogin] = useState(false);
   const [share, setShare] = useState<{ text: string } | null>(null);
   const [reloadKey, setReloadKey] = useState(0);
+  const [menuOpen, setMenuOpen] = useState(false);
   const toastId = useRef(0);
 
   const refresh = useCallback(async () => {
@@ -626,12 +627,42 @@ function Shell() {
         ) : null}
 
         <main className="h-feed">
-          <div
-            className="h-subbar"
-            aria-hidden={cleanChrome ? undefined : true}
-          >
+          <div className="h-subbar" aria-hidden={cleanChrome ? undefined : true}>
             <span className="h-subicon" />
             <span>r/CrowdLine</span>
+            {cleanChrome ? (
+              <div className="h-more">
+                <button
+                  type="button"
+                  className="h-more-btn"
+                  aria-label="Community menu"
+                  aria-expanded={menuOpen}
+                  onClick={() => setMenuOpen((open) => !open)}
+                >
+                  ⋯
+                </button>
+                {menuOpen ? (
+                  <div className="h-more-list" role="menu">
+                    {menu.map((m) => (
+                      <button
+                        type="button"
+                        role="menuitem"
+                        key={m.endpoint}
+                        className="h-more-item"
+                        onClick={() => {
+                          setMenuOpen(false);
+                          void post('/__harness/menu', { endpoint: m.endpoint, user, postId: current?.id }).then((res) =>
+                            applyUi(isRecord(res) ? res.body : null)
+                          );
+                        }}
+                      >
+                        {m.label}
+                      </button>
+                    ))}
+                  </div>
+                ) : null}
+              </div>
+            ) : null}
           </div>
           {current ? (
             <article className="h-post" aria-label={current.title}>

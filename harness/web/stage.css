@@ -1,0 +1,128 @@
+html,
+body {
+  height: 100%;
+  margin: 0;
+  background: var(--paper);
+  overflow: hidden;
+}
+
+.stage-page {
+  position: relative;
+  height: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(32px, 6vw, 120px);
+  padding: 0 clamp(40px, 8vw, 170px);
+  background:
+    repeating-linear-gradient(to right, var(--rule) 0 1px, transparent 1px 48px) left bottom / 100% 14px no-repeat,
+    var(--paper);
+}
+
+.copy {
+  max-width: 680px;
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity 260ms ease,
+    transform 260ms ease;
+}
+
+.copy.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+.kicker {
+  display: inline-block;
+  margin: 0 0 22px;
+  padding: 6px 14px 5px;
+  border: 3px solid var(--ink);
+  border-radius: 10px;
+  background: var(--accent-fill);
+  color: var(--on-accent);
+  font-family: var(--display);
+  font-weight: 800;
+  font-stretch: 80%;
+  font-size: 26px;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.headline {
+  margin: 0 0 22px;
+  font-family: var(--display);
+  font-weight: 800;
+  font-stretch: 78%;
+  font-size: clamp(44px, 5vw, 92px);
+  line-height: 0.95;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.body {
+  margin: 0;
+  max-width: 30em;
+  font-size: clamp(20px, 1.7vw, 30px);
+  line-height: 1.35;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.phone {
+  padding: 14px;
+  border: 3px solid var(--ink);
+  border-radius: 46px;
+  background: #15130f;
+  box-shadow: 10px 12px 0 rgb(21 19 15 / 0.85);
+}
+
+.phone iframe {
+  display: block;
+  width: 390px;
+  height: 844px;
+  border: none;
+  border-radius: 32px;
+  background: var(--paper);
+}
+
+.footnote {
+  position: absolute;
+  left: clamp(40px, 8vw, 170px);
+  bottom: 28px;
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.touch {
+  position: fixed;
+  z-index: 50;
+  width: 38px;
+  height: 38px;
+  margin: -19px 0 0 -19px;
+  border: 3px solid rgb(255 255 255 / 0.9);
+  border-radius: 50%;
+  background: rgb(21 19 15 / 0.32);
+  box-shadow: 0 2px 10px rgb(0 0 0 / 0.25);
+  pointer-events: none;
+  opacity: 0;
+  transition:
+    opacity 160ms ease,
+    transform 120ms ease;
+}
+
+.touch[data-state='move'] {
+  opacity: 1;
+}
+
+.touch[data-state='down'] {
+  opacity: 1;
+  transform: scale(0.78);
+  background: rgb(21 19 15 / 0.5);
+}
+
+.touch[data-state='up'] {
+  opacity: 0;
+}
