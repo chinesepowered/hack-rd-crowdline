@@ -34,47 +34,83 @@ Logged-out visitors can rank and see the crowd too. Their vote is not counted, t
 | Devvit Web with the React template (Vite, Hono, React 19) | The whole app: a Hono server and two web views built from the official template |
 | Inline and expanded entry points (`requestExpandedMode`) | A light feed view in the post, and the full game in expanded mode |
 | Direct Launch (`_direct_launch` entry point) | Opens straight into the game from discovery surfaces |
-| Custom posts (`submitCustomPost` with post data, text fallback, entry styles) | One post per day; the feed view paints from post data before any request; old Reddit gets readable text |
+| Custom posts (`submitCustomPost`, post data, text fallback, entry styles) | One post per day; the feed view paints from post data before any request; old Reddit gets readable text |
 | Scheduler (cron task at 00:00 UTC) | Opens the day's line and closes yesterday's with its final verdict |
 | Redis | The one-vote gate, an anonymous tally per day, streaks, the prompt queue and community proposals |
-| Reddit API: app comments and distinguish | The app's pinned comment each day: "Where did the crowd get it wrong?" |
+| App comments (Reddit API `submitComment` and `distinguish`) | The app's pinned comment each day: "Where did the crowd get it wrong?" |
 | User actions (`SUBMIT_COMMENT`, `SUBSCRIBE_TO_SUBREDDIT`) | "Post it as a comment" and "Join" buttons, only when pressed |
 | User flair (`setUserFlair`) | Streak flair such as "📏 9-day streak" or "📏 Crowd whisperer" |
-| Menu items, forms and `UiResponse` | Moderator tools (post now, reorder the queue, review prompts) and "propose a prompt" |
+| Menu items and forms (`UiResponse`) | Moderator tools (post now, reorder the queue, review prompts) and "propose a prompt" |
 | Client effects (`showForm`, `showToast`, `navigateTo`, `showShareSheet`, `showLoginPrompt`) | Proposals, comments with your own take, toasts, links to today's line, sharing, login |
 | Triggers (`onAppInstall`, `onAppUpgrade`, `onPostDelete`, `onCommentDelete`) | The first line on install, and clean-up when a post or the pinned comment is deleted |
 | Subreddit settings | Moderators can turn streak flair off |
 | Devvit Journeys (`@devvit/analytics`) | `App.Ready`, `Journey.Start`, `Journey.Progress`, `Journey.Interaction`, `Journey.End` with the score |
-| Logged-out support | Play and see the crowd without an account; log in to count the vote |
+| Logged-out support (`showLoginPrompt`) | Play and see the crowd without an account; log in to count the vote |
 | Snoovatars (client context) | The player's avatar on the result card |
 
-### Devvit Web, two entry points and Direct Launch
+### Devvit Web with the React template
 
-The feed view (`inline.html`) is plain TypeScript, about 20 KB of script, so the post loads fast in the feed. It shows the question, the five items as chips, how many have played and one button. After you play it shows your Crowd Sync and the crowd's current number one. It never scrolls or captures gestures, so the feed scrolls past it. The game (`game.html`) is React and opens in expanded mode; the same file is the `_direct_launch` entry point.
+Crowd Line started from the official `reddit/devvit-template-react`, copied file by file: a Hono server and two Vite-built web views on Devvit Web 0.15.4. Everything both sides need (scoring, the prompts, API types with runtime checks) lives in `src/shared`.
 
-### Daily posts and the scheduler
+### Inline and expanded entry points
 
-A cron task at 00:00 UTC creates "Crowd Line #8: Rank these breakfasts, best to worst" with `submitCustomPost`. The post carries its question and items as post data (well under 2 KB) and a Markdown text fallback. Opening a line closes the previous one, stores its final verdict, and starts a 30-day timer on its individual votes. Creation is idempotent per UTC day, so the cron task, the install trigger and the moderator's "post now" can never open two lines on one day.
+The feed view (`inline.html`) is plain TypeScript, about 20 KB of script, and paints from post data before any request: the question, the five items, players so far and one button; after you play, your Crowd Sync and the crowd's current number one. It never scrolls or captures gestures, so the feed scrolls past it. "Rank them" calls `requestExpandedMode` to open the React game (`game.html`), where everything fits a phone screen without scrolling.
+
+### Direct Launch
+
+The `_direct_launch` entry point is the game itself, so players arriving from Reddit's discovery surfaces land straight on today's board.
+
+### Custom posts
+
+Each day's post comes from `submitCustomPost`: the title "Crowd Line #8: Rank these breakfasts, best to worst", the question and items as post data (well under 2 KB), and a Markdown text fallback for old Reddit and search. The entry point's styles set the paper background for light and dark mode, so the post does not flash while it loads.
+
+### Scheduler
+
+A cron task at 00:00 UTC opens the day's line from the prompt queue and closes yesterday's, storing its final verdict. Opening is idempotent per UTC day, so the cron task, the install trigger and a moderator's "post now" can never open two lines on one day.
 
 ### Redis
 
-One vote per player per day is enforced with `hSetNX` on the day's vote hash: it is atomic, so two tabs or a double tap can only count once, and a failed tally write rolls the gate back. Crowd statistics come from an anonymous tally of how many players chose each order. Five items have only 120 possible orders, so every crowd number (the order, the bars, percentiles, the most divisive item) is computed from at most 120 counts however many people play.
+`hSetNX` on the day's vote hash is the one-vote gate: atomic, so two tabs or a double tap count once, and a failed tally write rolls it back. The crowd is an anonymous tally of how many players chose each order. Five items have only 120 possible orders, so the crowd's order, the placement bars, percentiles and the most divisive item cost the same for ten players or a million. Redis also holds streaks, the prompt queue (a sorted set) and community proposals, with expiry on personal data.
 
-### Comments, user actions and flair
+### App comments
 
-Each day the app posts and stickies "Where did the crowd get it wrong?". "Post it as a comment" runs as the player (`runAs: 'USER'`) and only when pressed. A bare score goes in as a reply to that pinned comment, as Reddit's guidelines ask; if the player adds their own take, it goes top level to start an argument. The score text is always built on the server from the stored vote. "Join r/..." calls `subscribeToCurrentSubreddit`. Streak flair is set only when it changes, never replaces flair a player chose themselves, and can be switched off in the subreddit settings.
+Each new post gets the app's own comment, "Where did the crowd get it wrong?", distinguished and stickied so the day's argument has a home.
 
-### Moderator tools and community prompts
+### User actions
 
-The subreddit menu gives moderators three items: post today's line now, reorder upcoming prompts (move up, down, run next, remove), and review community prompts. Players propose a prompt from their result card or the subreddit menu. See [Community prompts](#community-prompts).
+"Post it as a comment" runs as the player (`runAs: 'USER'`) and only when pressed. A bare score replies to the pinned comment, as Reddit's guidelines ask; with the player's own take it goes top level to start the argument. The score text is always built on the server from the stored vote. "Join r/..." calls `subscribeToCurrentSubreddit`.
+
+### User flair
+
+After a vote the app sets "📏 9-day streak", or "📏 Crowd whisperer" for an average sync above 80 over the last 7 days. It never replaces flair a player chose, and only calls Reddit when the text changes.
+
+### Menu items and forms
+
+Moderators get three subreddit menu items: post today's line now, reorder upcoming prompts (up, down, run next, remove), and review community prompts. Each answers with a form through `UiResponse`, and each submission answers with the next form, so a moderator can work through a whole queue in one go. Everyone gets "propose a prompt".
+
+### Client effects
+
+`showForm` collects proposals and the optional take for a comment, `showToast` confirms each action, `navigateTo` links an old post to today's line, `showShareSheet` shares the score line, and `showLoginPrompt` lets logged-out players count their vote.
+
+### Triggers
+
+`onAppInstall` fills the prompt queue and opens Crowd Line #1 at once, `onAppUpgrade` re-checks the queue, `onPostDelete` deletes a removed daily post's content and votes, and `onCommentDelete` stops replying to a deleted pinned comment.
+
+### Subreddit settings
+
+"Show streaks as user flair" lets moderators turn the flair off for their community.
 
 ### Devvit Journeys
 
-The game sends `App.Ready` when it is interactive, `Journey.Start` on the player's first committed move, `Journey.Progress` as cards are placed, `Journey.Interaction` for each swap (drag, tap or keyboard), and `Journey.End` with `complete` and `game { win, score }`, where a win is a sync of 70 or more. The analytics package ships its routes as an Express router and the template server is Hono, so the app serves the same paths with small Hono routes. Journey maps need Reddit's approval before events are recorded.
+`App.Ready` when the game is interactive, `Journey.Start` on the first committed move, `Journey.Progress` as cards are placed, `Journey.Interaction` for each swap (drag, tap or keyboard), and `Journey.End` with `complete` and `game { win, score }`, where a win is a sync of 70 or more. The analytics package ships its routes as an Express router and the template server is Hono, so the app serves the same paths with small Hono routes. Journey maps need Reddit's approval before events are recorded.
 
-### Logged-out players
+### Logged-out support
 
-Without an account you can rank, lock in and see the reveal, scored against everyone else; nothing is stored. The card explains that the vote did not count and offers Reddit's login prompt. The ranking is kept in local storage, so after logging in the board is already in your order with a note to lock it in.
+Without an account you can rank and see the reveal, scored against everyone else; nothing is stored. The card says the vote did not count and offers Reddit's login, and the ranking is kept so it is waiting after logging in.
+
+### Snoovatars
+
+The result card shows the player's snoovatar from the client context next to their username, with a drawn monogram when there is none.
 
 ## How scoring works
 

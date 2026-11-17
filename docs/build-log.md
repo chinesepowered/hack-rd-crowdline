@@ -2,6 +2,13 @@
 
 Decisions and problems met while building Crowd Line, newest first.
 
+## 2026-11-17: final pass against the brief
+
+- The moderator re-check on form submissions now trusts the platform's own gate (moderator-only menu items, and only the moderator who opened a form can submit it) when Reddit cannot answer the permission lookup, instead of locking moderators out. A clear "not a moderator" answer is still refused. Both cases are unit tested.
+- Removed every remaining `as const`. The lint rule already banned `as` casts; now the code has no type assertions of any kind.
+- One prompt reworded to the brief's "what you'd save first" type: "Your phone is about to be wiped. What do you save first?"
+- README and Devpost text now have one short section per row of the feature table, in the same order.
+
 ## 2026-11-17: docs, screenshots and the video
 
 - The video is filmed with Chrome's screencast (CDP `Page.startScreencast`) instead of Playwright's video recorder: the frames are sharp JPEGs with real timestamps, and ffmpeg rebuilds constant 30 fps from the frame durations. Headless Chromium draws no pointer, so the stage page shows a fingertip dot where the script taps and drags.

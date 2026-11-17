@@ -47,17 +47,23 @@ const itemsFrom = (values: Record<string, unknown>): string[] =>
 const toast = (c: Context, text: string, success = false) =>
   c.json<UiResponse>({ showToast: { text, appearance: success ? 'success' : 'neutral' } });
 
-/** Menu items are moderator-only in devvit.json; forms check again on submit. */
+/**
+ * Menu items are moderator-only in devvit.json, and Reddit only lets the
+ * moderator who opened a form submit it, so this is a second check. It
+ * denies a clear "not a moderator" answer, but if Reddit cannot answer it
+ * trusts the platform's own gate rather than locking moderators out.
+ */
 const isModerator = async (): Promise<boolean> => {
   const subredditName = context.subredditName;
   if (!subredditName || !context.userId) return false;
   try {
     const user = await reddit.getCurrentUser();
-    const permissions = await user?.getModPermissionsForSubreddit(subredditName);
-    return (permissions ?? []).some((p) => p === 'all' || p === 'posts' || p === 'config');
+    if (!user) return false;
+    const permissions = await user.getModPermissionsForSubreddit(subredditName);
+    return permissions.some((p) => p === 'all' || p === 'posts' || p === 'config');
   } catch (error) {
-    console.warn('Could not read moderator permissions', error);
-    return false;
+    console.warn('Could not read moderator permissions; relying on the menu gate', error);
+    return true;
   }
 };
 

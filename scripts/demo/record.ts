@@ -63,11 +63,11 @@ try {
   // Helpers that also move the on-screen fingertip.
   const touch = (x: number, y: number, state: 'move' | 'down' | 'up') =>
     page.evaluate(
-      ([px, py, s]) => {
+      (point: { x: number; y: number; state: string }) => {
         const fn: unknown = Reflect.get(window, 'stageTouch');
-        if (typeof fn === 'function') fn(px, py, s);
+        if (typeof fn === 'function') fn(point.x, point.y, point.state);
       },
-      [x, y, state] as const
+      { x, y, state }
     );
   const centre = async (locator: Locator) => {
     const box = await locator.boundingBox();

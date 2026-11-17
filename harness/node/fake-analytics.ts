@@ -13,7 +13,7 @@ export const journeyEvents: JourneyEvent[] = [];
 const RECEIPT = {
   status: 'JOURNEY_RECEIPT_VALID',
   message: 'Harness: recorded locally (real journeys need Reddit allowlisting).',
-} as const;
+};
 
 let seq = 0;
 

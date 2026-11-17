@@ -1,7 +1,7 @@
 // Form definitions shown through menu responses (moderator tools). The
 // propose form lives in shared code so the client's showForm uses it too.
 
-import type { Form } from '@devvit/web/shared';
+import type { Form, FormField } from '@devvit/web/shared';
 import { PROPOSE_FORM } from '../../shared/forms';
 import { itemText, type Proposal } from './community';
 import type { QueueEntry } from './queue';
@@ -66,8 +66,8 @@ export const reviewForm = (proposal: Proposal, waiting: number): Form => ({
       defaultValue: proposal.question,
       required: true,
     },
-    ...proposal.items.map((item, index) => ({
-      type: 'string' as const,
+    ...proposal.items.map((item, index): FormField => ({
+      type: 'string',
       name: `item${index + 1}`,
       label: `Thing ${index + 1}`,
       defaultValue: itemText(item),

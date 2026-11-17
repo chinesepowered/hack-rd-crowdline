@@ -41,7 +41,7 @@ export const THEME = {
     ink: '#F4F0E6',
     muted: '#B8B0A3',
   },
-} as const;
+};
 
 const channel = (hex: string, start: number): number => {
   const value = Number.parseInt(hex.slice(start, start + 2), 16) / 255;

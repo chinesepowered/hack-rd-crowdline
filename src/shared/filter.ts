@@ -10,7 +10,7 @@ export const LIMITS = {
   questionMax: 80,
   itemMax: 24,
   pendingPerUser: 3,
-} as const;
+};
 
 // The word list is stored ROT13-encoded so it does not show up in code search
 // or in the repo's text. It is decoded once at startup.

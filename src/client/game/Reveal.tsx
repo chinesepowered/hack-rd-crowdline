@@ -13,12 +13,13 @@ import { playReveal, playTick } from '../lib/sound';
 import { prefersReducedMotion } from '../lib/theme';
 import { Histogram, ItemIcon } from './parts';
 
-const SLIDE = [250, 1050] as const;
-const COUNT = [900, 2200] as const;
-const GROW = [1900, 2500] as const;
+type Span = readonly [number, number];
+const SLIDE: Span = [250, 1050];
+const COUNT: Span = [900, 2200];
+const GROW: Span = [1900, 2500];
 const TOTAL = 2700;
 
-const phase = (t: number, [from, to]: readonly [number, number]) =>
+const phase = (t: number, [from, to]: Span) =>
   Math.min(1, Math.max(0, (t - from) / (to - from)));
 const ease = (x: number) => 1 - (1 - x) ** 3;
 

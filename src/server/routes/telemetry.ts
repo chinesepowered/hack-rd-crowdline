@@ -11,12 +11,12 @@ export const telemetryRoutes = new Hono();
 const UNSPECIFIED = {
   status: 'JOURNEY_RECEIPT_UNSPECIFIED',
   message: 'Unknown: Telemetry recording status could not be confirmed.',
-} as const;
+};
 
 const INVALID = {
   status: 'JOURNEY_RECEIPT_INVALID',
   message: 'Invalid: Event payload was not recorded.',
-} as const;
+};
 
 const body = async (c: Context): Promise<Record<string, unknown> | null> => {
   try {

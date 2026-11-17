@@ -7,7 +7,7 @@ import {
   type StateResponse,
 } from '../../src/shared/api';
 import { BUILT_IN_PROMPTS } from '../../src/shared/prompts';
-import { memoryRedis, redditLog, setSetting } from '../../harness/node/fake-server';
+import { memoryRedis, reddit, redditLog, setSetting } from '../../harness/node/fake-server';
 import { KEYS } from '../../src/server/core/keys';
 import { advanceDays, call, type Call, freshWorld, install, runCron, user } from './helpers';
 
@@ -350,6 +350,18 @@ describe('community prompts', () => {
       body: { decision: ['next:c1'], question: proposal.question, item1: 'a', item2: 'b', item3: 'c', item4: 'd', item5: 'e' },
     });
     expect(await memoryRedis.zCard(KEYS.review)).toBe(1);
+  });
+
+  it('trusts the moderator-only menu when Reddit cannot read permissions', async () => {
+    await install();
+    await call('/api/propose', { as: carol, post: latestPost(), body: proposal });
+    const spy = vi.spyOn(reddit, 'getCurrentUser').mockRejectedValue(new Error('timeout'));
+    await call('/internal/form/review', {
+      as: mod,
+      body: { decision: ['next:c1'], question: proposal.question, item1: 'a', item2: 'b', item3: 'c', item4: 'd', item5: 'e' },
+    });
+    spy.mockRestore();
+    expect(await memoryRedis.zCard(KEYS.review)).toBe(0);
   });
 
   it('lets players withdraw their own pending prompt', async () => {

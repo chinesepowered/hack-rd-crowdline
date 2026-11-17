@@ -130,20 +130,11 @@ export type PreviewResponse = Infer<typeof isPreviewResponse>;
 export const isOkResponse = object({ type: literal('ok'), message: str });
 export type OkResponse = Infer<typeof isOkResponse>;
 
-export const ERROR_CODES = [
-  'logged_out',
-  'already_voted',
-  'closed',
-  'bad_request',
-  'not_found',
-  'invalid',
-  'rate_limited',
-  'failed',
-] as const;
+
 
 export const isErrorResponse = object({
   type: literal('error'),
-  code: oneOf(...ERROR_CODES),
+  code: oneOf('logged_out', 'already_voted', 'closed', 'bad_request', 'not_found', 'invalid', 'rate_limited', 'failed'),
   message: str,
 });
 export type ErrorResponse = Infer<typeof isErrorResponse>;

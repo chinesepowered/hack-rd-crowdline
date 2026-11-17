@@ -27,7 +27,7 @@ export const KEYS = {
   proposalsBy: (userId: string) => `cl:proposals:${userId}`,
   /** Counter for community prompt ids. */
   communitySeq: 'cl:community:seq',
-} as const;
+};
 
 /** Votes and comment counts are deleted 30 days after a line closes. */
 export const VOTE_RETENTION_SECONDS = 30 * 24 * 60 * 60;

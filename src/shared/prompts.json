@@ -23,7 +23,7 @@
     { "label": "Monday", "icon": "😩" }, { "label": "Tuesday", "icon": "🌮" }, { "label": "Wednesday", "icon": "🐪" }, { "label": "Thursday", "icon": "⏳" }, { "label": "Friday", "icon": "🎉" } ] },
   { "id": "p012", "question": "Rank these desserts, best to worst", "ends": ["Best", "Worst"], "items": [
     { "label": "Cheesecake", "icon": "🍰" }, { "label": "Brownies", "icon": "🍫" }, { "label": "Apple pie", "icon": "🥧" }, { "label": "Ice cream", "icon": "🍨" }, { "label": "Donuts", "icon": "🍩" } ] },
-  { "id": "p013", "question": "Your phone got wiped. What do you restore first?", "ends": ["Restore first", "Restore last"], "items": [
+  { "id": "p013", "question": "Your phone is about to be wiped. What do you save first?", "ends": ["Save first", "Save last"], "items": [
     { "label": "Photos", "icon": "📷" }, { "label": "Chat history", "icon": "💬" }, { "label": "Playlists", "icon": "🎵" }, { "label": "Notes", "icon": "📝" }, { "label": "Contacts", "icon": "📇" } ] },
   { "id": "p014", "question": "Rank these mythical pets, best to worst", "ends": ["Best", "Worst"], "items": [
     { "label": "Dragon", "icon": "🐉" }, { "label": "Unicorn", "icon": "🦄" }, { "label": "Phoenix", "icon": "🔥" }, { "label": "Baby kraken", "icon": "🦑" }, { "label": "Yeti", "icon": "🏔️" } ] },
