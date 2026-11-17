@@ -1,35 +1,12 @@
-// Form definitions shown through menu responses (moderator tools) and the
-// player's "propose a prompt" form. The client builds the same propose form
-// with showForm(), so both entry points share these limits.
+// Form definitions shown through menu responses (moderator tools). The
+// propose form lives in shared code so the client's showForm uses it too.
 
 import type { Form } from '@devvit/web/shared';
-import { LIMITS } from '../../shared/filter';
+import { PROPOSE_FORM } from '../../shared/forms';
 import { itemText, type Proposal } from './community';
 import type { QueueEntry } from './queue';
 
-export const proposeForm = (): Form => ({
-  title: 'Propose a Crowd Line',
-  description:
-    'One question and five things to rank. Ask for opinions, not facts: there are no right answers in Crowd Line. Moderators review every prompt.',
-  acceptLabel: 'Send to the mods',
-  fields: [
-    {
-      type: 'string',
-      name: 'question',
-      label: 'Question',
-      placeholder: 'Rank these dinners, best to worst',
-      helpText: `${LIMITS.questionMin} to ${LIMITS.questionMax} characters. Say which way the line runs, e.g. "best to worst".`,
-      required: true,
-    },
-    ...[1, 2, 3, 4, 5].map((n) => ({
-      type: 'string' as const,
-      name: `item${n}`,
-      label: `Thing ${n}`,
-      helpText: n === 1 ? `Up to ${LIMITS.itemMax} characters. Start with an emoji to give it an icon.` : undefined,
-      required: true,
-    })),
-  ],
-});
+export const proposeForm = (): Form => PROPOSE_FORM;
 
 export const queueForm = (entries: readonly QueueEntry[], note: string): Form => ({
   title: 'Upcoming Crowd Lines',

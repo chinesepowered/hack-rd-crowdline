@@ -13,7 +13,7 @@
     "test:e2e": "playwright test",
     "check:text": "node scripts/check-text.mjs",
     "check": "pnpm type-check && pnpm lint && pnpm test && pnpm build && pnpm check:text",
-    "harness": "vite --config harness/vite.config.ts",
+    "harness": "vite --config harness/node/vite.config.ts",
     "prettier": "prettier --write .",
     "dev": "devvit playtest",
     "upload": "pnpm type-check && pnpm lint && devvit upload",

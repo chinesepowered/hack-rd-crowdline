@@ -1,8 +1,7 @@
+import './styles/game.css';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-const APP_NAME = 'Crowd Line';
-
-const App = () => <h1>{APP_NAME}</h1>;
+import { App } from './game/App';
 
 const root = document.getElementById('root');
 if (root) {

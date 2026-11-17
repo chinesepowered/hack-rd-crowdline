@@ -167,6 +167,16 @@ describe('hottest take and most divisive', () => {
     expect(split.bottom).toBe(0.5);
   });
 
+  it('calls a love-it-or-hate-it item divisive, not one everybody puts last', () => {
+    // Item 4 is last on three ballots and first on one: unpopular, not split.
+    // Item 2 is top two on two ballots and bottom two on the other two.
+    const stats = crowdStats(
+      tallyOf([2, 0, 1, 3, 4], [0, 2, 1, 3, 4], [0, 1, 3, 2, 4], [4, 0, 1, 3, 2])
+    );
+    expect(mostDivisive(stats)).toBe(2);
+    expect(splitShares(stats, 2)).toEqual({ top: 0.5, bottom: 0.5 });
+  });
+
   it('needs two voters to call anything divisive', () => {
     expect(mostDivisive(crowdStats(tallyOf([0, 1, 2, 3, 4])))).toBeNull();
   });

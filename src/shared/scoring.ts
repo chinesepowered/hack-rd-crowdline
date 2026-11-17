@@ -195,22 +195,32 @@ export const hottestTake = (mine: Order, stats: CrowdStats): HotTake | null => {
 };
 
 /**
- * The most divisive item: the one whose placements spread the most (largest
- * variance of position). Needs at least two voters.
+ * The most divisive item: the one the crowd both loves and hates. Score is
+ * (share placing it in the top two) x (share placing it in the bottom two),
+ * so a 50/50 split scores highest and an item everyone puts last scores 0.
+ * Ties go to the wider spread of positions (variance), then listing order.
+ * Needs at least two voters.
  */
 export const mostDivisive = (stats: CrowdStats): number | null => {
   if (stats.voters < 2) return null;
   const means = meanPositions(stats);
   let bestItem = 0;
+  let bestSplit = -1;
   let bestVariance = -1;
   for (let item = 0; item < ITEM_COUNT; item++) {
     const row = stats.dist[item] ?? [];
+    const { top, bottom } = splitShares(stats, item);
+    const split = top * bottom;
     let variance = 0;
     for (let position = 0; position < ITEM_COUNT; position++) {
       variance += at(row, position) * (position - at(means, item)) ** 2;
     }
     variance /= stats.voters;
-    if (variance > bestVariance + 1e-9) {
+    if (
+      split > bestSplit + 1e-9 ||
+      (Math.abs(split - bestSplit) <= 1e-9 && variance > bestVariance + 1e-9)
+    ) {
+      bestSplit = split;
       bestVariance = variance;
       bestItem = item;
     }

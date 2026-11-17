@@ -3,12 +3,22 @@
   "compilerOptions": {
     "outDir": "../dist/types/harness-node",
     "tsBuildInfoFile": "../dist/types/harness-node/tsconfig.tsbuildinfo",
-    "types": ["node"],
+    "types": [
+      "node"
+    ],
     "customConditions": [],
     "exactOptionalPropertyTypes": false,
-    "rootDir": "../harness/node"
+    "rootDir": "../harness/node",
+    "allowImportingTsExtensions": true,
+    "emitDeclarationOnly": true
   },
-  "include": ["../harness/node/**/*"],
+  "include": [
+    "../harness/node/**/*"
+  ],
   "exclude": [],
-  "references": [{ "path": "./tsconfig.shared.json" }]
+  "references": [
+    {
+      "path": "./tsconfig.shared.json"
+    }
+  ]
 }
