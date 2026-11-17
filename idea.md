@@ -168,8 +168,12 @@ is ever invented**.
    the tests.
 2. `README.md`: what it is, how to play, how to run the harness and tests, the architecture, and how scoring, the
    daily rollover and community prompts work.
-3. `docs/devpost.md`, ready to paste: name, tagline (200 characters at most), and a description (about 500 words:
-   inspiration, what it does, how it was built, challenges, what's next), plus a "built with" list.
+3. `docs/devpost.md`, ready to paste and written for the judges: name, tagline (200 characters at most), and a
+   description in this order: a 3-4 sentence summary of the game with the demo post and video links on their own
+   line; the problem and our solution; a summary table of the Reddit Developer Platform features used (feature, what
+   it does in the game); a short section for each of those features; and an architecture diagram as a text diagram
+   in a code block. Do not use Devpost's default "Inspiration / What it does / Challenges" headings and do not open
+   with the backstory. Add a "built with" list. Write `README.md` in the same order.
 4. `docs/screenshots/`: 5 or 6 PNG stills from the harness (ranking, the reveal, the result card, yesterday's
    verdict, proposing a prompt, the feed view). Use a crowd built by Playwright playing as many fake harness users,
    and say so in the captions.
