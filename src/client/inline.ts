@@ -56,7 +56,19 @@ const render = ({ line, data, error }: View): void => {
   let count: string;
   let label = 'Rank them';
 
-  if (data && data.voted && data.sync !== null) {
+  if (closed && data) {
+    const top = data.crowdTop === null ? null : line.items[data.crowdTop];
+    body = el(
+      'div',
+      'feed-result',
+      top
+        ? el('p', 'feed-top-item', el('span', 'eyebrow', "The crowd's #1"), el('span', 'top-item', iconFor(top), ' ', top.label))
+        : el('p', 'feed-sub', 'Nobody ranked this one.'),
+      data.voted && data.sync !== null ? el('p', 'feed-sub', `You finished ${data.sync}% in sync.`) : null
+    );
+    count = players(data.players) + ' ranked it';
+    label = 'See the verdict';
+  } else if (data && data.voted && data.sync !== null) {
     const top = data.crowdTop === null ? null : line.items[data.crowdTop];
     body = el(
       'div',
@@ -77,17 +89,6 @@ const render = ({ line, data, error }: View): void => {
     );
     count = data.players === 1 ? 'Waiting for the crowd' : players(data.players) + ' so far';
     label = 'See your line';
-  } else if (closed && data) {
-    const top = data.crowdTop === null ? null : line.items[data.crowdTop];
-    body = el(
-      'div',
-      'feed-result',
-      top
-        ? el('p', 'feed-top-item', el('span', 'eyebrow', "The crowd's #1"), el('span', 'top-item', iconFor(top), ' ', top.label))
-        : el('p', 'feed-sub', 'Nobody ranked this one.')
-    );
-    count = players(data.players) + ' ranked it';
-    label = 'See the verdict';
   } else {
     body = el(
       'div',

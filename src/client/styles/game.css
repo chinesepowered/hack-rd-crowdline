@@ -875,17 +875,26 @@ body,
   margin: 0;
   padding: 0;
   list-style: none;
-  display: grid;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.mini-order li {
+  display: flex;
+  align-items: center;
   gap: 4px;
-  font-weight: 700;
-  font-size: 15px;
+  padding: 4px 8px;
+  border: 2px solid var(--edge);
+  border-radius: 10px;
+  font-size: 20px;
 }
 
 .mini-num {
-  display: inline-block;
-  width: 1.2em;
   font-family: var(--display);
   font-weight: 800;
+  font-stretch: 75%;
+  font-size: 16px;
 }
 
 .maker {

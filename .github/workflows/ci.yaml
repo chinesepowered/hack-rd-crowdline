@@ -35,3 +35,7 @@ jobs:
         run: pnpm build
       - name: Text check
         run: pnpm check:text
+      - name: Install Chromium for Playwright
+        run: pnpm exec playwright install --with-deps chromium
+      - name: End-to-end tests (harness, 390x844 and 1280x800)
+        run: pnpm test:e2e

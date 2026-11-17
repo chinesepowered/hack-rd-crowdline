@@ -79,10 +79,7 @@ export const ResultCard = ({
           {setTheLine ? (
             <div className="ticket-score">
               <p className="set-line">You set the line.</p>
-              <p className="ticket-note">
-                You were first today, so there is nobody to compare with yet. Your Crowd Sync appears here once others
-                play.
-              </p>
+              <p className="ticket-note">You were first today. Your Crowd Sync appears here once others play.</p>
             </div>
           ) : result ? (
             <div className="ticket-score">
@@ -103,7 +100,7 @@ export const ResultCard = ({
             <dl className="stats">
               <div>
                 <dt>Today</dt>
-                <dd>{result ? percentileText(result.percentile) : 'Line setter'}</dd>
+                <dd>{result ? percentileText(result.percentile) : 'First in'}</dd>
               </div>
               <div>
                 <dt>Streak</dt>
@@ -131,7 +128,9 @@ export const ResultCard = ({
                 const it = line.items[item];
                 return it ? (
                   <li key={item}>
-                    <span className="mini-num">{i + 1}</span> <ItemIcon item={it} /> {it.label}
+                    <span className="mini-num">{i + 1}</span>
+                    <ItemIcon item={it} />
+                    <span className="sr-only">{it.label}</span>
                   </li>
                 ) : null;
               })}
