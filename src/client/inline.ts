@@ -51,6 +51,7 @@ const render = ({ line, data, error }: View): void => {
     el('span', 'feed-date', closed ? `${formatDay(line.day)} · Final` : formatDay(line.day))
   );
   const question = el('h1', 'feed-q', line.question);
+  const credit = line.author ? el('p', 'feed-credit', `Prompt by u/${line.author}`) : null;
 
   let body: HTMLElement;
   let count: string;
@@ -110,9 +111,7 @@ const render = ({ line, data, error }: View): void => {
         'feed-note',
         `Yesterday: ${data.verdict.winner.icon ? `${data.verdict.winner.icon} ` : ''}${data.verdict.winner.label} topped #${data.verdict.number} · ${players(data.verdict.voters)}`
       )
-    : line.author
-      ? el('p', 'feed-note', `Prompt by u/${line.author}`)
-      : null;
+    : null;
 
   const foot = el(
     'div',
@@ -122,7 +121,7 @@ const render = ({ line, data, error }: View): void => {
     note
   );
 
-  root.replaceChildren(el('main', 'feed', head, question, body, foot, el('div', 'ruler-edge')));
+  root.replaceChildren(el('main', 'feed', head, question, credit, body, foot, el('div', 'ruler-edge')));
 };
 
 const fromPostData = (): View['line'] | null => {

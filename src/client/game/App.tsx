@@ -28,8 +28,12 @@ const savedOrder = (postId: string): number[] | null => {
   return order && isOrder(order) ? order : null;
 };
 
+const revealedKey = (state: StateResponse) => `revealed:${state.line.postId}`;
+
 const firstScreen = (state: StateResponse): Screen => {
   if (state.line.status === 'closed') return 'archive';
+  // A first player coming back to a score that now exists gets the reveal once.
+  if (state.vote && state.result && load(revealedKey(state)) !== '1') return 'reveal';
   if (state.vote) return 'card';
   if (state.verdict && load('verdict-seen') !== String(state.line.number)) return 'verdict';
   return 'rank';
@@ -52,7 +56,11 @@ export const App = () => {
     }
     applyAccent(result.data.line.number);
     setState(result.data);
-    if (pickScreen) setScreen(firstScreen(result.data));
+    if (pickScreen) {
+      const next = firstScreen(result.data);
+      if (next === 'reveal') save(revealedKey(result.data), '1');
+      setScreen(next);
+    }
     journeyReady();
   }, []);
 
@@ -119,6 +127,7 @@ export const App = () => {
       return;
     }
     save(pendingKey(postId), null);
+    if (result.data.result) save(revealedKey(result.data), '1');
     setState(result.data);
     setReplay({ animate: true, report: true });
     if (result.data.result) setScreen('reveal');
@@ -182,6 +191,7 @@ export const App = () => {
 
         {screen === 'reveal' && result ? (
           <Reveal
+            key={`${replay.animate}-${replay.report}`}
             line={state.line}
             mine={mine}
             result={result}

@@ -97,6 +97,19 @@ test('first visit: one hint at a time, drag, tap-to-swap, and the first player s
   await page.getByRole('button', { name: 'Close expanded view' }).click();
   await expect(inlineView(page).locator('.set-line')).toHaveText('You set the line.');
   await expect(inlineView(page).locator('.feed-sub')).toContainText('once others play');
+
+  // Someone else plays; when alice comes back her score is revealed once.
+  const postId = (await harnessState(request)).posts.at(-1)?.id ?? '';
+  await castVote(request, 'bob', postId, [0, 1, 2, 3, 4]);
+  await page.reload();
+  await expect(inlineView(page).locator('.sync-num')).toBeVisible();
+  const back = await openGame(page);
+  await expect(back.locator('.crowd-label')).toContainText('Early crowd: 1 player so far');
+  await back.getByRole('button', { name: 'See your card' }).click();
+  await expect(back.locator('.ticket-num')).toBeVisible();
+  await page.getByRole('button', { name: 'Close expanded view' }).click();
+  const again = await openGame(page);
+  await expect(again.locator('.ticket-num')).toBeVisible();
 });
 
 test('the tenth player gets the reveal, the result card, a comment and a subscription', async ({ page, request }) => {

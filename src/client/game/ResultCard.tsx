@@ -68,8 +68,17 @@ export const ResultCard = ({
     <section className="result" aria-labelledby="card-title">
       <article className="ticket">
         <header className="ticket-head">
-          <span>Crowd Line #{line.number}</span>
-          <span>{formatDay(line.day)}</span>
+          <span>
+            Crowd Line #{line.number} · {formatDay(line.day)}
+          </span>
+          {me.username ? (
+            <span className="player">
+              <span className="avatar" aria-hidden="true">
+                {context.snoovatar ? <img src={context.snoovatar} alt="" /> : me.username.charAt(0).toUpperCase()}
+              </span>
+              <span className="player-name">u/{me.username}</span>
+            </span>
+          ) : null}
         </header>
         <div className="ticket-body">
           <h1 id="card-title" className="ticket-q">

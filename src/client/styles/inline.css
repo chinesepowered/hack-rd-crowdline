@@ -54,6 +54,13 @@ body,
   text-wrap: balance;
 }
 
+.feed-credit {
+  margin: -8px 0 12px;
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--muted);
+}
+
 .feed-play {
   display: grid;
   gap: 14px;

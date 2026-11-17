@@ -260,6 +260,7 @@ export const Ranking = ({ line, initialOrder, playersSoFar, loggedIn, restored, 
       <h1 id="question" className="question">
         {line.question}
       </h1>
+      {line.author ? <p className="credit credit-top">Prompt by u/{line.author}</p> : null}
       {restored ? <p className="restored">We kept the ranking you made before logging in. Lock it in to count it.</p> : null}
 
       <div className="board">
