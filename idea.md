@@ -173,7 +173,7 @@ is ever invented**.
    line; the problem and our solution; a summary table of the Reddit Developer Platform features used (feature, what
    it does in the game); a short section for each of those features; and an architecture diagram as a text diagram
    in a code block. Do not use Devpost's default "Inspiration / What it does / Challenges" headings and do not open
-   with the backstory. Add a "built with" list. Write `README.md` in the same order.
+   with the backstory. Add a "built with" list. Write `README.md` in the same order. The owner's rule for every README: "make the readme.md for the judges. 3-4 sentence description of our project. the problem we're solving and our solution. summary table of sponsors used. detailed section for each sponsor. maybe an architecture diagram somewhere too. it should pitch our project well to judges reading." No caveats, limitations or "challenges" in the README or Devpost text; keep every claim true and put caveats in `docs/build-log.md`.
 4. `docs/screenshots/`: 5 or 6 PNG stills from the harness (ranking, the reveal, the result card, yesterday's
    verdict, proposing a prompt, the feed view). Use a crowd built by Playwright playing as many fake harness users,
    and say so in the captions.
