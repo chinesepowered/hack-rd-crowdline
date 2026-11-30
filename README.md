@@ -4,7 +4,7 @@
 
 Crowd Line is a daily ranking game that runs inside a Reddit post. Every day at 00:00 UTC a new post asks one question with five things to rank, like breakfasts or pizza toppings, and each player puts them in order and locks it in. Then comes the reveal: the crowd's order slides in beside yours, and your Crowd Sync shows how many of the ten pairs you ordered like everyone else. The next day's post opens with yesterday's final verdict, so the argument in the comments has somewhere to land.
 
-**Play it:** [example post on Reddit](DEMO_POST_URL) · **Watch it:** [76-second video](demo/video.mp4)
+**Play it:** [r/CrowdLine](https://www.reddit.com/r/CrowdLine/) ([line #1](https://www.reddit.com/r/CrowdLine/comments/1y9apo9/crowd_line_1_rank_these_breakfasts_best_to_worst/)) · **Watch it:** [76-second video](https://youtu.be/9uLr_PeSCSc)
 
 ![The reveal: your order on the left, the crowd's on the right, with your hottest take marked](docs/screenshots/04-reveal.png)
 

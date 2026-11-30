@@ -3,6 +3,11 @@
 Only things that need the owner or a Reddit login. Newest first. Everything else is done and tested in the local harness.
 
 ## Submission (by Dec 7)
+## 2026-11-30 (owner session)
+
+- Done: `devvit login` as u/chinanyc; app uploaded (v0.0.1); public home subreddit created and the app installed there (day #1 posted on install); playtest subreddit created by Devvit; demo video on YouTube; README and docs/devpost.md updated with the live links.
+- Do **not** run `devvit publish` during the hackathon: the rules ask entrants to upload and playtest only, and publish after it ends.
+
 
 - [ ] **Links.** Replace `DEMO_POST_URL` in `README.md` and in `docs/devpost.md` with the example post on your subreddit (the post judges will play). Upload `demo/video.mp4` (76 s, 1920x1080) to YouTube or Vimeo and replace `VIDEO_URL` in `docs/devpost.md`; the README links the file in the repo.
 - [ ] **Devpost.** Paste the name, tagline and description from `docs/devpost.md`, upload the six images in `docs/screenshots/` with the captions listed there, and add the "built with" tags.

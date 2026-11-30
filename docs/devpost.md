@@ -1,6 +1,6 @@
 # Devpost submission: Crowd Line
 
-Paste each part into the matching Devpost field. Replace `DEMO_POST_URL` and `VIDEO_URL` first (see docs/needs-user.md).
+Paste each part into the matching Devpost field.
 
 ## Name
 
@@ -14,7 +14,7 @@ One question a day, five things to rank. You score by thinking like the crowd, n
 
 Crowd Line is a daily ranking game that runs inside a Reddit post. Every day at 00:00 UTC a new post asks one question with five things to rank, like breakfasts or pizza toppings, and you put them in order and lock it in. The reveal slides the crowd's order in beside yours, and Crowd Sync shows how many of the ten pairs you ordered like everyone else. Tomorrow's post opens with yesterday's final verdict, so the argument in the comments has somewhere to land.
 
-**Play it:** DEMO_POST_URL · **Watch it:** VIDEO_URL
+**Play it:** https://www.reddit.com/r/CrowdLine/ · **Watch it:** https://youtu.be/9uLr_PeSCSc · **App:** https://developers.reddit.com/apps/crowd-line
 
 ### The problem and our solution
 
